@@ -1,6 +1,4 @@
-
-<?php
-echo '<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -53,5 +51,4 @@ echo '<!DOCTYPE html>
     </div>
 </body>
 
-</html>';
-?>
+</html>
