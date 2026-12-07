@@ -1,3 +1,25 @@
+<?php
+// Start a session to store user login state across pages
+session_start();
+
+$error = '';
+
+// Check if the form was submitted via POST
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
+
+    // Basic validation & placeholder authentication check
+    // Replace this block with your actual database lookup
+    if ($username === '30271234' && $password === 'secret123') {
+        $_SESSION['user_id'] = $username;
+        header("Location: dashboard.php"); // Redirect to your TODO list page
+        exit;
+    } else {
+        $error = "Invalid ID or password.";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,20 +41,29 @@
         <h2 class="font-ibold">a bespoke TODO list app</h2>
     </header>
     <main>
-        <form action="" id="loginForm">
+        <!-- Added method="POST" so credentials aren't exposed in the URL -->
+        <form action="" method="POST" id="loginForm">
             <div id="loginPrompt" class="login-box">
+                <?php if (!empty($error)): ?>
+                    <p class="font-bold" style="color: red;"><?php echo htmlspecialchars($error); ?></p>
+                <?php endif; ?>
+
                 <label for="username" class="font-bold">ID:</label>
-                <input type="text" name="username" id="username" pattern="\d+" required class="font-bold" placeholder="30271234">
+                <input type="text" name="username" id="username" pattern="\d+" required class="font-bold" placeholder="30271234" value="<?php echo htmlspecialchars($_POST['username'] ?? ''); ?>">
+                
                 <label for="password" class="font-bold">Password:</label>
                 <input type="password" name="password" id="password" required class="font-bold">
+                
                 <input type="submit" name="submit" id="submit" value="Login" class="font-bold">
+                
+                <!-- Note: Remove or update this JS file if it intercepts form submission -->
                 <script src="assets/scripts/userLoginExample.js"></script>
             </div>
         </form>
     </main>
     <footer>
-        <p class="font-reg">StudySync &copy;2026</p>
+        <!-- Dynamically updates the year -->
+        <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
     </footer>
 </body>
-
 </html>

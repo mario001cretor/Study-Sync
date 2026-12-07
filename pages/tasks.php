@@ -1,3 +1,18 @@
+<?php
+session_start();
+
+// Redirect to login page if the user is not logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login.php"); // Adjust path based on your folder structure
+    exit;
+}
+
+// Placeholder tasks array (replace this with a database query later)
+$tasks = [
+    ['id' => 1, 'title' => 'Complete PHP conversion', 'completed' => false],
+    ['id' => 2, 'title' => 'Review lecture notes', 'completed' => true],
+];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +24,7 @@
     <!-- Custom Fonts Start -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    <link href="https://googleapis.com"
         rel="stylesheet">
     <!-- Custom Fonts End -->
 </head>
@@ -21,15 +36,16 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="home.html" class="nav-item font-reg">
+            <!-- Updated links from .html to .php -->
+            <a href="home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.html" class="nav-item active font-reg">
+            <a href="tasks.php" class="nav-item active font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.html" class="nav-item font-reg">
+            <a href="settings.php" class="nav-item font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
@@ -43,11 +59,21 @@
     <div class="page-wrapper">
         <main>
             <h1 class="font-bold">My Tasks</h1>
+            <p class="font-reg">Logged in as ID: <?php echo htmlspecialchars($_SESSION['user_id']); ?></p>
+
+            <!-- Example dynamic task loop -->
+            <ul class="task-list">
+                <?php foreach ($tasks as $task): ?>
+                    <li class="font-reg">
+                        <?php echo htmlspecialchars($task['title']); ?>
+                        <?php if ($task['completed']) echo "✔️"; ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
         </main>
         <footer>
-            <p class="font-reg">StudySync &copy;2026</p>
+            <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
         </footer>
     </div>
 </body>
-
 </html>

@@ -1,3 +1,20 @@
+<?php
+session_start();
+
+// Redirect to login page if the user is not logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../login.php"); // Adjust path based on your folder structure
+    exit;
+}
+
+// Handle logout request if submitted
+if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
+    session_unset();
+    session_destroy();
+    header("Location: ../login.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,7 +27,7 @@
     <!-- Custom Fonts Start -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    <link href="https://googleapis.com"
         rel="stylesheet">
     <!-- Custom Fonts End -->
 </head>
@@ -22,15 +39,16 @@
         </div>
 
         <nav class="sidebar-nav">
-            <a href="home.html" class="nav-item font-reg">
+            <!-- Updated links from .html to .php -->
+            <a href="home.php" class="nav-item font-reg">
                 <span class="nav-icon">🏠</span>
                 <span>Home</span>
             </a>
-            <a href="tasks.html" class="nav-item font-reg">
+            <a href="tasks.php" class="nav-item font-reg">
                 <span class="nav-icon">📋</span>
                 <span>My Tasks</span>
             </a>
-            <a href="settings.html" class="nav-item active font-reg">
+            <a href="settings.php" class="nav-item active font-reg">
                 <span class="nav-icon">⚙️</span>
                 <span>Settings</span>
             </a>
@@ -44,9 +62,15 @@
     <div class="page-wrapper">
         <main>
             <h1 class="font-bold">Settings</h1>
+            <p class="font-reg">Account ID: <?php echo htmlspecialchars($_SESSION['user_id']); ?></p>
+
+            <!-- Working Logout Form -->
+            <form action="" method="POST">
+                <button type="submit" name="logout" class="font-bold">Log Out</button>
+            </form>
         </main>
         <footer>
-            <p class="font-reg">StudySync &copy;2026</p>
+            <p class="font-reg">StudySync &copy;<?php echo date("Y"); ?></p>
         </footer>
     </div>
 </body>
