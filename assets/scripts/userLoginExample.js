@@ -1,8 +1,8 @@
 // GOOGLE GEMINI GENERATED CODE FOR DEMONSTARTION PURPOSES ONLY!!!
-fetch('study-snyc.php')
+fetch('study_snyc.php')
     .then(response => response.json())
     .then(data => {
-        console.log('Data from study-snyc.php:', data);
+        console.log('Data from study_snyc.php:', data);
     });
 // Hardcoded mock user database for the demo
 const mockUsers = {
