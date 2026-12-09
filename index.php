@@ -4,7 +4,7 @@ session_start();
 
 $error = '';
 
-// Check if the form was submitted via POST
+// Check if the form was submitted via GET
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
