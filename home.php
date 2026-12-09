@@ -3,7 +3,7 @@ session_start();
 
 // Redirect to login page if the user is not logged in
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../home.php"); // Adjust path based on your folder structure
+    header("Location: ../login.php"); // Adjust path based on your folder structure
     exit;
 }
 
