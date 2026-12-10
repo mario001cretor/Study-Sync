@@ -1,6 +1,11 @@
 <?php
 // Start a session to store user login state across pages
 session_start();
+// Redirect to login page if the user is not logged in
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../home.php"); // Adjust path based on your folder structure
+    exit;
+}
 
 $error = '';
 
@@ -11,9 +16,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Basic validation & placeholder authentication check
     // Replace this block with your actual database lookup
-    if ($username === '30271234' && $password === 'secret123') {
+    if ($username === '30271234' && $password === 'password') {
         $_SESSION['user_id'] = $username;
-        header("Location: dashboard.php"); // Redirect to your TODO list page
+        header("Location: tasks.php"); // Redirect to your TODO list page
         exit;
     } else {
         $error = "Invalid ID or password.";
@@ -28,7 +33,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>StudySync</title>
     <link rel="stylesheet" href="stylings.css">
     <link rel="stylesheet" href="formatting.css">
-    <link rel="home.php" href="home.php">
     <!-- Custom Fonts Start -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
