@@ -28,6 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>StudySync</title>
     <link rel="stylesheet" href="stylings.css">
     <link rel="stylesheet" href="formatting.css">
+    <link rel="home.php" href="home.php">
     <!-- Custom Fonts Start -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
