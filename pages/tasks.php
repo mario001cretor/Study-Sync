@@ -1,12 +1,6 @@
 <?php
 session_start();
 
-// Redirect to login page if the user is not logged in
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../home.php"); // Adjust path based on your folder structure
-    exit;
-}
-
 // Placeholder tasks array (replace this with a database query later)
 $tasks = [
     ['id' => 1, 'title' => 'Complete PHP conversion', 'completed' => false],

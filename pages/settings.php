@@ -1,12 +1,6 @@
 <?php
 session_start();
 
-// Redirect to login page if the user is not logged in
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../home.php"); // Adjust path based on your folder structure
-    exit;
-}
-
 // Handle logout request if submitted
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST['logout'])) {
     session_unset();

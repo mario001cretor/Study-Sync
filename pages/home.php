@@ -1,12 +1,5 @@
 <?php
 session_start();
-
-// Redirect to login page if the user is not logged in
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../tasks.php"); // Adjust path based on your folder structure
-    exit;
-}
-
 // Placeholder tasks grouped by status (replace with a database query later)
 $tasks = [
     ['id' => 1, 'title' => 'Set up MySQL database', 'status' => 'not-started'],
