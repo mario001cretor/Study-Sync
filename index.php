@@ -1,13 +1,6 @@
 <?php
 // Start a session to store user login state across pages
 session_start();
-// Redirect to login page if the user is not logged in
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../home.php"); // Adjust path based on your folder structure
-    exit;
-}
-
-$error = '';
 
 // Check if the form was submitted via GET
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
